@@ -20,6 +20,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: hygiene-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   # Real gate (not report-only): fails red if an ignored-class artifact is tracked.
   tracked-junk:
