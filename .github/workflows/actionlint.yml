@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: actionlint-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   actionlint:
     runs-on: ubuntu-latest
@@ -22,7 +26,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Download actionlint
-        run: bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+        # Installer script and binary both pinned to the v1.7.12 release (not
+        # `main`) so the lint binary is reproducible.
+        run: bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
         shell: bash
       - name: Run actionlint
         run: ./actionlint -color
